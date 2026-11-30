@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#F5EFE3</color>
+    <color name="surface">#FFFDF8</color>
+    <color name="brown">#8C6848</color>
+    <color name="ink">#3D3026</color>
+    <color name="muted">#786C60</color>
+    <color name="line">#E5D9C9</color>
+    <color name="soft">#EFE3D1</color>
+    <color name="danger">#A15E4D</color>
+</resources>

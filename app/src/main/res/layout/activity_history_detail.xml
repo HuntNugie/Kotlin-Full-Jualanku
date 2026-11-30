@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream">
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/page_padding"
+            android:paddingEnd="@dimen/page_padding"
+            android:paddingTop="28dp"
+            android:paddingBottom="24dp"
+            android:focusableInTouchMode="true">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/back"
+                        android:layout_width="23dp"
+                        android:layout_height="36dp"
+                        android:textAppearance="@style/JualankuText.Title"
+                        android:includeFontPadding="false"
+                        android:gravity="center_vertical"
+                        android:contentDescription="@string/kembali"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:text="@string/label_46" />
+                    <TextView
+                        android:id="@+id/title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText.Title"
+                        android:includeFontPadding="false"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/detail_riwayat"
+                        android:layout_weight="1" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText.Muted"
+                    android:includeFontPadding="false"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="@dimen/section_gap"
+                android:background="@drawable/card_background">
+                <TextView
+                    android:id="@+id/type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText"
+                    android:includeFontPadding="false"
+                    android:textSize="14sp"
+                    android:textColor="@color/brown"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText"
+                    android:includeFontPadding="false"
+                    android:textSize="24sp"
+                    android:textColor="@color/ink"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp" />
+                <TextView
+                    android:id="@+id/quantity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText"
+                    android:includeFontPadding="false"
+                    android:textSize="34sp"
+                    android:textColor="@color/brown"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="@dimen/section_gap"
+                android:background="@drawable/card_background">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:text="@string/stok_sebelumnya" />
+                    <TextView
+                        android:id="@+id/before"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:text="@string/stok_sesudahnya" />
+                    <TextView
+                        android:id="@+id/after"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:text="@string/alasan" />
+                    <TextView
+                        android:id="@+id/reason"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textSize="14sp"
+                        android:textStyle="normal"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/muted"
+                        android:textSize="12sp"
+                        android:text="@string/catatan" />
+                    <TextView
+                        android:id="@+id/notes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/JualankuText"
+                        android:includeFontPadding="false"
+                        android:textSize="14sp"
+                        android:textStyle="normal"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                style="@style/JualankuButton"
+                android:id="@+id/return_to_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/kembali_ke_riwayat" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
