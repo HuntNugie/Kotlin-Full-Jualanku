@@ -15,7 +15,6 @@ import com.example.jualanku.utils.PasswordHelper
 import com.example.jualanku.utils.hasUnitName
 import java.io.File
 import java.io.IOException
-import java.math.BigDecimal
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -141,11 +140,7 @@ class LocalStorageManager internal constructor(
 
     fun dashboard(user: Long): Dashboard? = read {
         val account = users.firstOrNull { it.id == user } ?: return@read null
-        val current = products.filter { it.userId == user }
-        val value = current.fold(BigDecimal.ZERO) { total, product ->
-            total.add(BigDecimal.valueOf(product.purchasePrice).multiply(BigDecimal.valueOf(product.stock, 3)))
-        }
-        Dashboard(account, current.size, value, historyFor(user).take(2))
+        Dashboard(account, products.count { it.userId == user }, historyFor(user).take(2))
     }
 
     private fun AppState.historyFor(user: Long): List<History> = histories.filter { it.userId == user }

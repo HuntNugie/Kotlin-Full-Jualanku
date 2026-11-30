@@ -10,7 +10,6 @@ import com.example.jualanku.activity.history.HistoryDetailActivity
 import com.example.jualanku.activity.product.ProductCreateActivity
 import com.example.jualanku.adapter.HistoryAdapter
 import com.example.jualanku.databinding.ActivityDashboardBinding
-import com.example.jualanku.utils.rupiah
 
 class DashboardActivity : PrivateActivity() {
     private var loginStarted = 0L
@@ -34,7 +33,6 @@ class DashboardActivity : PrivateActivity() {
             binding.business.text = data.user.businessName
             binding.greeting.text = getString(R.string.greeting, data.user.name)
             binding.productCount.text = data.productCount.toString()
-            binding.inventoryValue.text = rupiah(data.value)
             binding.empty.isVisible = data.recent.isEmpty()
             recent.submit(data.recent)
             if (loginStarted > 0) {

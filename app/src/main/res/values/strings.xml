@@ -28,9 +28,7 @@
     <string name="profil">Profil</string>
     <string name="ringkasan_inventaris_anda">Ringkasan inventaris Anda</string>
     <string name="greeting">Halo, %1$s. Ringkasan inventaris Anda</string>
-    <string name="nilai_persediaan">NILAI PERSEDIAAN</string>
-    <string name="berdasarkan_harga_beli">Berdasarkan harga beli</string>
-    <string name="jenis_barang">Jenis barang</string>
+    <string name="jumlah_jenis_barang">JUMLAH JENIS BARANG</string>
     <string name="kategori">Kategori</string>
     <string name="kelola_seluruh_persediaan_usaha">Kelola seluruh persediaan usaha.</string>
     <string name="tambah_barang">+ Tambah barang</string>

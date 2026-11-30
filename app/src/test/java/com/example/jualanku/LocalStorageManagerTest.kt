@@ -62,7 +62,6 @@ class LocalStorageManagerTest {
         assertEquals("BRG-0001", reopened.product(1, id)?.code)
         assertEquals("Makanan", reopened.products(1).single().category)
         assertEquals(20_000L, reopened.product(1, id)?.stock)
-        assertEquals(400_000L, reopened.dashboard(1)?.value?.longValueExact())
         assertEquals(1, reopened.dashboard(1)?.productCount)
         assertEquals(original, reopened.history(1, original.id))
         assertEquals(listOf(original), reopened.histories(1))
@@ -72,7 +71,6 @@ class LocalStorageManagerTest {
         reopened.deleteProduct(1, id)
         assertTrue(reopened.products(1).isEmpty())
         assertEquals(0, reopened.dashboard(1)?.productCount)
-        assertEquals(0L, reopened.dashboard(1)?.value?.longValueExact())
         assertEquals(original, reopened.history(1, original.id))
         assertEquals("BRG-0002", reopened.nextProductCode(1))
         assertEquals("BRG-0001", reopened.nextProductCode(2))
@@ -80,6 +78,8 @@ class LocalStorageManagerTest {
         val second = add(reopened, expectedCode = "BRG-0002")
         add(reopened)
         assertTrue(second > id)
+        assertEquals(2, reopened.dashboard(1)?.productCount)
+        assertEquals(0, reopened.dashboard(2)?.productCount)
         assertEquals(listOf("BRG-0003", "BRG-0002"), reopened.dashboard(1)?.recent?.map { it.productCode })
     }
 

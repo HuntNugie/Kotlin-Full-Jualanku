@@ -59,7 +59,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp"
                 android:layout_marginTop="@dimen/section_gap"
                 android:background="@drawable/value_background"
                 android:paddingStart="20dp"
@@ -74,9 +73,9 @@
                     android:textColor="@color/surface"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:text="@string/nilai_persediaan" />
+                    android:text="@string/jumlah_jenis_barang" />
                 <TextView
-                    android:id="@+id/inventory_value"
+                    android:id="@+id/product_count"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/JualankuText"
@@ -85,41 +84,6 @@
                     android:textColor="@color/surface"
                     android:textStyle="bold"
                     android:layout_marginTop="12dp" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText"
-                    android:includeFontPadding="false"
-                    android:textColor="@color/surface"
-                    android:textSize="12sp"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/berdasarkan_harga_beli" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_marginTop="@dimen/section_gap"
-                android:background="@drawable/card_background">
-                <TextView
-                    android:id="@+id/product_count"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText"
-                    android:includeFontPadding="false"
-                    android:textSize="25sp"
-                    android:textColor="@color/ink"
-                    android:textStyle="bold" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText"
-                    android:includeFontPadding="false"
-                    android:textColor="@color/muted"
-                    android:textSize="12sp"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/jenis_barang" />
             </LinearLayout>
             <com.google.android.material.button.MaterialButton
                 style="@style/JualankuButton"
