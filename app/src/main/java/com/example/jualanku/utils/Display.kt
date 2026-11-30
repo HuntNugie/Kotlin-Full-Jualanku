@@ -5,7 +5,6 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -45,28 +44,5 @@ fun parseQuantity(text: String): Long {
 fun parsePrice(text: String): Long = text.trim().toLongOrNull()?.takeIf { it >= 0 }
     ?: throw InventoryException("Isi harga dengan angka Rupiah yang tidak negatif.")
 
-fun dateText(timestamp: Long, pattern: String = "d MMMM yyyy"): String =
-    SimpleDateFormat(pattern, indonesian).format(Date(timestamp))
-
-fun dayStart(timestamp: Long): Long = Calendar.getInstance().apply {
-    timeInMillis = timestamp
-    set(Calendar.HOUR_OF_DAY, 0)
-    set(Calendar.MINUTE, 0)
-    set(Calendar.SECOND, 0)
-    set(Calendar.MILLISECOND, 0)
-}.timeInMillis
-
-fun shiftDay(timestamp: Long, days: Int): Long = Calendar.getInstance().apply {
-    timeInMillis = timestamp
-    add(Calendar.DAY_OF_MONTH, days)
-}.timeInMillis
-
-fun dayLabel(timestamp: Long): String {
-    val day = dayStart(timestamp)
-    val today = dayStart(System.currentTimeMillis())
-    return when (day) {
-        today -> "Hari ini"
-        shiftDay(today, -1) -> "Kemarin"
-        else -> dateText(day)
-    }
-}
+fun dateText(timestamp: Long): String =
+    SimpleDateFormat("d MMMM yyyy · HH.mm", indonesian).format(Date(timestamp))

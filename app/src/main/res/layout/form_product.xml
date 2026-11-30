@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -56,14 +59,13 @@
             android:labelFor="@id/category"
             android:layout_marginBottom="7dp"
             android:text="@string/kategori" />
-        <TextView
+        <androidx.appcompat.widget.AppCompatEditText
             style="@style/JualankuField"
             android:id="@+id/category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/pilih_kategori"
-            android:clickable="true"
-            android:focusable="true" />
+            android:hint="@string/contoh_kategori"
+            android:inputType="textCapSentences" />
     </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
@@ -134,38 +136,32 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/section_gap"
         android:orientation="horizontal">
-
         <LinearLayout
-            android:id="@+id/initial_stock_group"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="12dp"
             android:orientation="vertical">
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="7dp"
-                android:labelFor="@id/initial_stock"
-                android:text="@string/stok_awal"
+                android:labelFor="@id/stock"
+                android:text="@string/stok"
                 android:textAppearance="@style/JualankuText.Label" />
-
             <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/initial_stock"
+                android:id="@+id/stock"
                 style="@style/JualankuField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/label_0"
                 android:inputType="numberDecimal" />
         </LinearLayout>
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -173,7 +169,6 @@
                 android:labelFor="@id/unit"
                 android:text="@string/satuan"
                 android:textAppearance="@style/JualankuText.Label" />
-
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/unit"
                 style="@style/JualankuField"

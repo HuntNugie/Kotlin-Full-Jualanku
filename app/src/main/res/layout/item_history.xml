@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:minHeight="72dp" android:padding="12dp" android:gravity="center_vertical" android:background="@drawable/row_background" android:layout_marginBottom="@dimen/section_gap">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:minHeight="72dp"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:background="@drawable/row_background"
+    android:layout_marginBottom="@dimen/section_gap">
     <TextView
         android:id="@+id/mark"
         android:layout_width="40dp"
@@ -13,7 +21,7 @@
         android:textColor="@color/brown"
         android:background="@drawable/mark_background"
         android:importantForAccessibility="no"
-        android:text="@string/label_109" />
+        android:text="@string/product_mark" />
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -31,37 +39,20 @@
             android:textColor="@color/ink"
             android:textStyle="bold" />
         <TextView
-            android:id="@+id/meta"
+            android:id="@+id/code"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/JualankuText.Muted"
             android:includeFontPadding="false"
             android:textSize="12sp"
             android:layout_marginTop="4dp" />
-    </LinearLayout>
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
         <TextView
-            android:id="@+id/quantity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="@style/JualankuText"
-            android:includeFontPadding="false"
-            android:textSize="15sp"
-            android:textColor="@color/brown"
-            android:textStyle="bold"
-            android:gravity="end" />
-        <TextView
-            android:id="@+id/stock_label"
+            android:id="@+id/date"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/JualankuText.Muted"
             android:includeFontPadding="false"
-            android:textSize="11sp"
-            android:gravity="end"
-            android:visibility="gone"
-            android:text="@string/stok" />
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
     </LinearLayout>
 </LinearLayout>

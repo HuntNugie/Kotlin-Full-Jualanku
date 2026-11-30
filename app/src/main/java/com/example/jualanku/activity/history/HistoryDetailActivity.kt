@@ -5,7 +5,8 @@ import android.os.Bundle
 import com.example.jualanku.activity.PrivateActivity
 import com.example.jualanku.databinding.ActivityHistoryDetailBinding
 import com.example.jualanku.utils.dateText
-import com.example.jualanku.utils.quantity
+import com.example.jualanku.utils.rupiah
+import com.example.jualanku.utils.stockText
 
 class HistoryDetailActivity : PrivateActivity() {
     private lateinit var binding: ActivityHistoryDetailBinding
@@ -24,21 +25,18 @@ class HistoryDetailActivity : PrivateActivity() {
 
     override fun refresh() {
         val id = recordId() ?: return missing("Riwayat tidak ditemukan.")
-        work(task = { storage.movement(userId, id) }) { movement ->
-            if (movement == null) {
+        work(task = { storage.history(userId, id) }) { item ->
+            if (item == null) {
                 missing("Riwayat tidak ditemukan.")
                 return@work
             }
-            binding.subtitle.text = dateText(movement.date, "d MMMM yyyy · HH.mm")
-            binding.type.text = movement.type.label
-            binding.name.text = movement.name
-            binding.quantity.text = "${movement.type.sign}${quantity(movement.quantity)} ${movement.unit}"
-            binding.before.text = "${quantity(movement.before)} ${movement.unit}"
-            binding.after.text = "${quantity(movement.after)} ${movement.unit}"
-            (binding.reason.parent as android.view.View).visibility =
-                if (movement.reason.isBlank()) android.view.View.GONE else android.view.View.VISIBLE
-            binding.reason.text = movement.reason
-            binding.notes.text = movement.notes.ifBlank { "—" }
+            binding.name.text = item.productName
+            binding.subtitle.text = "${item.productCode} · ${item.category}"
+            binding.date.text = dateText(item.createdAt)
+            binding.stock.text = stockText(item.stock, item.unit)
+            binding.purchasePrice.text = rupiah(item.purchasePrice)
+            binding.sellingPrice.text = rupiah(item.sellingPrice)
+            binding.description.text = item.description.ifBlank { "—" }
         }
     }
 }

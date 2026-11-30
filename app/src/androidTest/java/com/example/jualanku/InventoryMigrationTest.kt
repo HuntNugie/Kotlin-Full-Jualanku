@@ -5,10 +5,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.jualanku.storage.LocalStorageManager
 import com.example.jualanku.storage.LegacyInventoryImport
-import com.example.jualanku.model.ProductInput
 import java.util.UUID
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -64,18 +63,22 @@ class InventoryMigrationTest {
 
             val preferences = context.getSharedPreferences(name, Context.MODE_PRIVATE)
             val legacyFile = context.getDatabasePath(name)
-            val updated = LocalStorageManager(preferences) { LegacyInventoryImport.read(legacyFile) }
+            var backup = ""
+            val updated = LocalStorageManager(preferences,
+                importLegacy = { LegacyInventoryImport.read(legacyFile) },
+                backupLegacy = { backup = it },
+            )
             run {
-                assertEquals("Toko lama", updated.profile(1)?.business)
-                if (version == 1) assertNull(updated.profile(1)?.photoFile)
-                else assertEquals("old-photo.jpg", updated.profile(1)?.photoFile)
+                assertEquals("Toko lama", updated.profile(1)?.businessName)
+                assertTrue(backup.contains("Beras lama"))
+                if (version == 2) assertTrue(backup.contains("old-photo.jpg"))
                 assertEquals("BRG0004", updated.product(1, 1)?.code)
                 assertEquals(12_500L, updated.product(1, 1)?.stock)
-                assertEquals("Beras lama", updated.movement(1, 1)?.name)
+                assertTrue(updated.histories(1).isEmpty())
                 val next = if (version == 1) "BRG-0021" else "BRG-0028"
                 assertEquals(next, updated.nextProductCode(1))
                 assertEquals("BRG-0008", updated.nextProductCode(2))
-                val id = updated.saveProduct(1, null, ProductInput("Tepung", 1, 10_000, 12_000, "kg", ""))
+                val id = updated.saveProduct(1, null, "Tepung", "Sembako", 10_000, 12_000, 0, "kg", "")
                 assertEquals(next, updated.product(1, id)?.code)
                 assertEquals(if (version == 1) "BRG-0022" else "BRG-0029",
                     LocalStorageManager(preferences).nextProductCode(1))

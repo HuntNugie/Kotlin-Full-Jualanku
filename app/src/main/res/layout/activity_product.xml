@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -36,53 +41,6 @@
                     android:layout_marginTop="6dp"
                     android:text="@string/kelola_seluruh_persediaan_usaha" />
             </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="@dimen/section_gap">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText.Label"
-                    android:includeFontPadding="false"
-                    android:labelFor="@id/search"
-                    android:layout_marginBottom="7dp"
-                    android:text="@string/pencarian" />
-                <androidx.appcompat.widget.AppCompatEditText
-                    style="@style/JualankuField"
-                    android:id="@+id/search"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/cari_nama_atau_kode_barang"
-                    android:inputType="text" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="@dimen/section_gap">
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/all"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/semua" />
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/kategori"
-                    android:layout_marginStart="10dp" />
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/sort"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/urutkan"
-                    android:layout_marginStart="10dp" />
-            </LinearLayout>
             <com.google.android.material.button.MaterialButton
                 style="@style/JualankuButton"
                 android:id="@+id/create"
@@ -105,18 +63,6 @@
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
                 android:layout_marginTop="@dimen/section_gap" />
-            <TextView
-                android:id="@+id/categories"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/JualankuText.Link"
-                android:includeFontPadding="false"
-                android:gravity="center_vertical"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:minHeight="32dp"
-                android:text="@string/kelola_kategori" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     <include

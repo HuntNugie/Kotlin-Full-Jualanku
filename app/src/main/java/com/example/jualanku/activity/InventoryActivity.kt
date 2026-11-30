@@ -1,6 +1,5 @@
 package com.example.jualanku.activity
 
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
@@ -29,9 +28,7 @@ import com.example.jualanku.model.InventoryException
 import com.example.jualanku.databinding.ViewNavigationBinding
 import com.example.jualanku.databinding.ViewPageLoadingBinding
 import com.example.jualanku.storage.SessionManager
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import java.util.Calendar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -70,7 +67,6 @@ abstract class InventoryActivity : AppCompatActivity() {
         button: View? = null,
         task: suspend () -> T,
         @StringRes loadingText: Int = R.string.loading_save,
-        showPageLoading: Boolean = button == null,
         done: (T) -> Unit,
     ): Job {
         if (button != null && (!button.isEnabled || button in activeButtons)) return Job().apply { complete() }
@@ -80,7 +76,7 @@ abstract class InventoryActivity : AppCompatActivity() {
                 ButtonLoading(it, loadingText)
             }
             feedback?.start()
-            if (showPageLoading) pageLoading.start()
+            if (button == null) pageLoading.start()
             try {
                 val result = withContext(Dispatchers.IO) { task() }
                 if (!isFinishing) done(result)
@@ -89,8 +85,8 @@ abstract class InventoryActivity : AppCompatActivity() {
             } catch (error: Exception) {
                 if (!isFinishing) {
                     val message = (error as? InventoryException)?.message ?: getString(R.string.loading_unexpected_error)
-                    if (showPageLoading) {
-                        pageLoading.failure(message) { work(button, task, loadingText, showPageLoading, done) }
+                    if (button == null) {
+                        pageLoading.failure(message) { work(button, task, loadingText, done) }
                     } else {
                         notifyUser(message)
                     }
@@ -98,7 +94,7 @@ abstract class InventoryActivity : AppCompatActivity() {
             } finally {
                 if (button != null) activeButtons.remove(button)
                 feedback?.finish()
-                if (showPageLoading) pageLoading.finish()
+                if (button == null) pageLoading.finish()
             }
         }
     }
@@ -111,8 +107,8 @@ abstract class InventoryActivity : AppCompatActivity() {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
-    protected fun open(screen: Class<out InventoryActivity>, id: Long? = null, key: String = RECORD_ID) {
-        startActivity(Intent(this, screen).apply { if (id != null) putExtra(key, id) })
+    protected fun open(screen: Class<out InventoryActivity>, id: Long? = null) {
+        startActivity(Intent(this, screen).apply { if (id != null) putExtra(RECORD_ID, id) })
     }
 
     protected fun replaceTask(screen: Class<out InventoryActivity>, configure: Intent.() -> Unit = {}) {
@@ -120,23 +116,12 @@ abstract class InventoryActivity : AppCompatActivity() {
         finish()
     }
 
-    protected fun recordId(key: String = RECORD_ID): Long? =
-        intent.getLongExtra(key, -1).takeIf { it > 0 }
+    protected fun recordId(): Long? =
+        intent.getLongExtra(RECORD_ID, -1).takeIf { it > 0 }
 
     protected fun missing(message: String) {
         notifyUser(message)
         finish()
-    }
-
-    protected fun choose(title: String, options: List<String>, selected: Int = -1, chosen: (Int) -> Unit) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setSingleChoiceItems(options.toTypedArray(), selected) { dialog, index ->
-                dialog.dismiss()
-                chosen(index)
-            }
-            .setNegativeButton(R.string.batal, null)
-            .show()
     }
 
     protected fun confirm(title: String, message: String, action: String, confirmed: () -> Unit) {
@@ -146,20 +131,6 @@ abstract class InventoryActivity : AppCompatActivity() {
             .setNegativeButton(R.string.batal, null)
             .setPositiveButton(action) { _, _ -> confirmed() }
             .show()
-    }
-
-    protected fun pickDate(timestamp: Long, selected: (Long) -> Unit) {
-        val date = Calendar.getInstance().apply { timeInMillis = timestamp }
-        DatePickerDialog(this, { _, year, month, day ->
-            date.set(year, month, day)
-            selected(date.timeInMillis)
-        }, date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH)).show()
-    }
-
-    protected fun chipSelection(button: MaterialButton, selected: Boolean) {
-        button.isSelected = selected
-        button.backgroundTintList = ColorStateList.valueOf(color(if (selected) R.color.brown else R.color.soft))
-        button.setTextColor(color(if (selected) R.color.surface else R.color.brown))
     }
 
     private fun color(@ColorRes color: Int): Int = ContextCompat.getColor(this, color)
@@ -204,7 +175,6 @@ abstract class InventoryActivity : AppCompatActivity() {
 
     companion object {
         const val RECORD_ID = "record_id"
-        const val CATEGORY_ID = "category_id"
     }
 }
 

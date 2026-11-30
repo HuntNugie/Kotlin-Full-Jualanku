@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -54,6 +59,13 @@
                     android:textAppearance="@style/JualankuText.Muted"
                     android:includeFontPadding="false"
                     android:layout_marginTop="6dp" />
+                <TextView
+                    android:id="@+id/date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText.Muted"
+                    android:includeFontPadding="false"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -63,15 +75,6 @@
                 android:layout_marginTop="@dimen/section_gap"
                 android:background="@drawable/card_background">
                 <TextView
-                    android:id="@+id/type"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText"
-                    android:includeFontPadding="false"
-                    android:textSize="14sp"
-                    android:textColor="@color/brown"
-                    android:textStyle="bold" />
-                <TextView
                     android:id="@+id/name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -79,15 +82,23 @@
                     android:includeFontPadding="false"
                     android:textSize="24sp"
                     android:textColor="@color/ink"
-                    android:textStyle="bold"
-                    android:layout_marginTop="12dp" />
+                    android:textStyle="bold" />
                 <TextView
-                    android:id="@+id/quantity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/JualankuText"
                     android:includeFontPadding="false"
-                    android:textSize="34sp"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/stok_saat_pencatatan" />
+                <TextView
+                    android:id="@+id/stock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/JualankuText"
+                    android:includeFontPadding="false"
+                    android:textSize="36sp"
                     android:textColor="@color/brown"
                     android:textStyle="bold"
                     android:layout_marginTop="12dp" />
@@ -110,9 +121,9 @@
                         android:includeFontPadding="false"
                         android:textColor="@color/muted"
                         android:textSize="12sp"
-                        android:text="@string/stok_sebelumnya" />
+                        android:text="@string/harga_beli" />
                     <TextView
-                        android:id="@+id/before"
+                        android:id="@+id/purchase_price"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/JualankuText"
@@ -133,9 +144,9 @@
                         android:includeFontPadding="false"
                         android:textColor="@color/muted"
                         android:textSize="12sp"
-                        android:text="@string/stok_sesudahnya" />
+                        android:text="@string/harga_jual" />
                     <TextView
-                        android:id="@+id/after"
+                        android:id="@+id/selling_price"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/JualankuText"
@@ -156,32 +167,9 @@
                         android:includeFontPadding="false"
                         android:textColor="@color/muted"
                         android:textSize="12sp"
-                        android:text="@string/alasan" />
+                        android:text="@string/deskripsi" />
                     <TextView
-                        android:id="@+id/reason"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textAppearance="@style/JualankuText"
-                        android:includeFontPadding="false"
-                        android:textSize="14sp"
-                        android:textStyle="normal"
-                        android:layout_marginTop="8dp" />
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="12dp">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textAppearance="@style/JualankuText"
-                        android:includeFontPadding="false"
-                        android:textColor="@color/muted"
-                        android:textSize="12sp"
-                        android:text="@string/catatan" />
-                    <TextView
-                        android:id="@+id/notes"
+                        android:id="@+id/description"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/JualankuText"

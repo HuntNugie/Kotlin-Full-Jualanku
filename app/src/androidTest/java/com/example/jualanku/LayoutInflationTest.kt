@@ -23,14 +23,13 @@ class LayoutInflationTest {
     }
 
     @Test
-    fun allSixteenLayoutsInflateAndMeasureAtPhoneWidths() {
+    fun allTwelveLayoutsInflateAndMeasureAtPhoneWidths() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = ContextThemeWrapper(instrumentation.targetContext, R.style.Theme_JualanKu)
         val layouts = listOf(
             R.layout.activity_splash, R.layout.activity_login, R.layout.activity_register,
             R.layout.activity_dashboard, R.layout.activity_product, R.layout.activity_product_detail,
-            R.layout.activity_product_create, R.layout.activity_product_edit, R.layout.activity_stock_in,
-            R.layout.activity_stock_out, R.layout.activity_category, R.layout.activity_category_form,
+            R.layout.activity_product_create, R.layout.activity_product_edit,
             R.layout.activity_history, R.layout.activity_history_detail, R.layout.activity_profile,
             R.layout.activity_profile_edit,
         )

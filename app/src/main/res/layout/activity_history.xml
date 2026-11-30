@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -34,55 +39,7 @@
                     android:textAppearance="@style/JualankuText.Muted"
                     android:includeFontPadding="false"
                     android:layout_marginTop="6dp"
-                    android:text="@string/pantau_perubahan_persediaan" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="@dimen/section_gap">
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/all"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/semua" />
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/inbound"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/masuk"
-                    android:layout_marginStart="10dp" />
-                <com.google.android.material.button.MaterialButton
-                    style="@style/JualankuChip"
-                    android:id="@+id/outbound"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/keluar"
-                    android:layout_marginStart="10dp" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="@dimen/section_gap">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/JualankuText.Label"
-                    android:includeFontPadding="false"
-                    android:labelFor="@id/period"
-                    android:layout_marginBottom="7dp"
-                    android:text="@string/periode" />
-                <TextView
-                    style="@style/JualankuField"
-                    android:id="@+id/period"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/semua_tanggal"
-                    android:clickable="true"
-                    android:focusable="true" />
+                    android:text="@string/riwayat_pencatatan_barang" />
             </LinearLayout>
             <TextView
                 android:id="@+id/empty"
@@ -92,7 +49,7 @@
                 android:includeFontPadding="false"
                 android:layout_marginTop="@dimen/section_gap"
                 android:visibility="gone"
-                android:text="@string/belum_ada_pergerakan_stok" />
+                android:text="@string/belum_ada_riwayat" />
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/items"
                 android:layout_width="match_parent"

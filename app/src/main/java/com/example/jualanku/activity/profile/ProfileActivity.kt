@@ -5,7 +5,6 @@ import com.example.jualanku.R
 import com.example.jualanku.activity.PrivateActivity
 import com.example.jualanku.activity.auth.LoginActivity
 import com.example.jualanku.databinding.ActivityProfileBinding
-import com.example.jualanku.utils.ProfilePhotos
 
 class ProfileActivity : PrivateActivity() {
     private lateinit var binding: ActivityProfileBinding
@@ -26,13 +25,11 @@ class ProfileActivity : PrivateActivity() {
     }
 
     override fun refresh() {
-        val photos = ProfilePhotos(applicationContext)
-        work(task = { storage.profile(userId)?.let { it to photos.load(it.photoFile) } }) { result ->
-            val (profile, avatar) = result ?: return@work
-            binding.avatar.showProfilePhoto(avatar)
-            binding.business.text = profile.business
-            binding.businessType.text = profile.type.ifBlank { "—" }
-            binding.owner.text = profile.owner
+        work(task = { storage.profile(userId) }) { profile ->
+            if (profile == null) return@work
+            binding.business.text = profile.businessName
+            binding.businessType.text = profile.businessType.ifBlank { "—" }
+            binding.owner.text = profile.name
             binding.email.text = profile.email
         }
     }

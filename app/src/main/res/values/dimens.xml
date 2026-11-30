@@ -3,5 +3,4 @@
     <dimen name="section_gap">18dp</dimen>
     <dimen name="field_height">50dp</dimen>
     <dimen name="button_height">52dp</dimen>
-    <dimen name="navigation_height">76dp</dimen>
 </resources>

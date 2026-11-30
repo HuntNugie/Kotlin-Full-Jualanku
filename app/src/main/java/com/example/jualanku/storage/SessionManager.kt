@@ -10,13 +10,9 @@ class SessionManager(context: Context) {
 
     fun login(userId: Long) = save(userId)
 
-    fun getUserId(): Long = preferences.getLong("user_id", -1)
-
     fun activeUserId(): Long? = synchronized(lock) {
-        if (preferences.getBoolean("is_logged_in", false)) getUserId().takeIf { it > 0 } else null
+        if (preferences.getBoolean("is_logged_in", false)) preferences.getLong("user_id", -1).takeIf { it > 0 } else null
     }
-
-    fun isLoggedIn(): Boolean = activeUserId() != null
 
     fun logout() = save(null)
 

@@ -1,8 +1,7 @@
 package com.example.jualanku
 
-import com.example.jualanku.storage.LocalStorageManager
 import com.example.jualanku.model.InventoryException
-import com.example.jualanku.model.MovementType
+import com.example.jualanku.utils.parsePrice
 import com.example.jualanku.utils.parseQuantity
 import com.example.jualanku.utils.quantity
 import com.example.jualanku.utils.stockText
@@ -12,21 +11,17 @@ import org.junit.Test
 
 class InventoryNumbersTest {
     @Test
-    fun quantityPreservesThreeDecimalPlacesWithoutFloatingPoint() {
+    fun stockUsesFixedPointAndRejectsNegativeValuesAndOverflow() {
         assertEquals(50_125L, parseQuantity("50,125"))
+        assertEquals(24_000L, parseQuantity("24"))
         assertEquals("50,125", quantity(50_125))
         assertEquals("0", quantity(0))
+        assertThrows(InventoryException::class.java) { parseQuantity("-1") }
         assertThrows(InventoryException::class.java) { parseQuantity("1,0001") }
         assertThrows(InventoryException::class.java) { parseQuantity("9223372036854776") }
+        assertThrows(InventoryException::class.java) { parsePrice("-1") }
     }
 
-    @Test
-    fun stockCannotBecomeNegativeOrOverflow() {
-        assertEquals(70_000L, LocalStorageManager.stockAfter(50_000, 20_000, MovementType.IN))
-        assertEquals(55_000L, LocalStorageManager.stockAfter(70_000, 15_000, MovementType.OUT))
-        assertThrows(InventoryException::class.java) { LocalStorageManager.stockAfter(3, 4, MovementType.OUT) }
-        assertThrows(InventoryException::class.java) { LocalStorageManager.stockAfter(Long.MAX_VALUE, 1, MovementType.IN) }
-    }
     @Test
     fun stockLabelUsesOneAmountAndIdentifiesLegacyNumericUnits() {
         assertEquals("20\u00a0pcs", stockText(20_000, "pcs"))

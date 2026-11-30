@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/cream">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cream">
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -43,16 +48,6 @@
                 android:padding="16dp"
                 android:layout_marginTop="@dimen/section_gap"
                 android:background="@drawable/card_background">
-                <ImageView
-                    android:id="@+id/avatar"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:layout_gravity="center_horizontal"
-                    android:background="@drawable/profile_avatar_background"
-                    android:clipToOutline="true"
-                    android:contentDescription="@string/foto_profil"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_profile_avatar" />
                 <TextView
                     android:id="@+id/business"
                     android:layout_width="match_parent"
@@ -62,8 +57,7 @@
                     android:textSize="22sp"
                     android:textColor="@color/ink"
                     android:textStyle="bold"
-                    android:gravity="center"
-                    android:layout_marginTop="12dp" />
+                    android:gravity="center" />
                 <TextView
                     android:id="@+id/business_type"
                     android:layout_width="match_parent"
